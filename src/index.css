@@ -1,0 +1,150 @@
+@import "tailwindcss";
+
+@theme {
+  --color-primary: #33FF33;
+  --color-on-primary: #002201;
+  --color-primary-container: #005303;
+  --color-on-primary-container: #CAFFBA;
+  --color-secondary: #00E61B;
+  --color-on-secondary: #002201;
+  --color-secondary-container: #003A02;
+  --color-on-secondary-container: #76FF65;
+  --color-surface: #050C05;
+  --color-surface-container-lowest: #020602;
+  --color-surface-container-low: #0A140A;
+  --color-surface-container: #0F1D0E;
+  --color-surface-container-high: #162914;
+  --color-on-surface: #76FF65;
+  --color-on-surface-variant: #3BA532;
+  --color-outline: #00A810;
+  --color-outline-variant: #005303;
+  --color-error: #FF897D;
+  --color-on-error: #410002;
+
+  --radius-none: 0px;
+  --radius-sm: 2px;
+  --radius-full: 9999px;
+
+  --spacing-gutter-xs: 4px;
+  --spacing-gutter-sm: 8px;
+  --spacing-gutter-md: 12px;
+  --spacing-gutter-lg: 16px;
+  --spacing-gutter-xl: 24px;
+  --spacing-section: 20px;
+  --spacing-page-margin: 16px;
+
+  --font-display: "VT323", sans-serif;
+  --font-headline: "VT323", sans-serif;
+  --font-title: "Red Hat Mono", sans-serif;
+  --font-body: "Red Hat Mono", sans-serif;
+  --font-label: "Red Hat Mono", sans-serif;
+
+  --text-display-lg: 48px;
+  --text-display-lg--line-height: 48px;
+  --text-display-lg--letter-spacing: 2px;
+  --text-display-lg--font-weight: 400;
+
+  --text-display-lg-mobile: 32px;
+  --text-display-lg-mobile--line-height: 34px;
+  --text-display-lg-mobile--letter-spacing: 1.5px;
+  --text-display-lg-mobile--font-weight: 400;
+
+  --text-headline-lg: 28px;
+  --text-headline-lg--line-height: 30px;
+  --text-headline-lg--letter-spacing: 1px;
+  --text-headline-lg--font-weight: 400;
+
+  --text-headline-md: 22px;
+  --text-headline-md--line-height: 24px;
+  --text-headline-md--letter-spacing: 0.5px;
+  --text-headline-md--font-weight: 400;
+
+  --text-title-md: 14px;
+  --text-title-md--line-height: 18px;
+  --text-title-md--letter-spacing: 0.5px;
+  --text-title-md--font-weight: 700;
+
+  --text-body-md: 12px;
+  --text-body-md--line-height: 17px;
+  --text-body-md--letter-spacing: 0px;
+  --text-body-md--font-weight: 400;
+
+  --text-body-sm: 11px;
+  --text-body-sm--line-height: 15px;
+  --text-body-sm--letter-spacing: 0px;
+  --text-body-sm--font-weight: 400;
+
+  --text-label-lg: 13px;
+  --text-label-lg--line-height: 16px;
+  --text-label-lg--letter-spacing: 0.5px;
+  --text-label-lg--font-weight: 700;
+
+  --text-label-md: 11px;
+  --text-label-md--line-height: 14px;
+  --text-label-md--letter-spacing: 0.4px;
+  --text-label-md--font-weight: 600;
+
+  --text-label-sm: 10px;
+  --text-label-sm--line-height: 12px;
+  --text-label-sm--letter-spacing: 0.4px;
+  --text-label-sm--font-weight: 500;
+
+  --ease-state-change: linear;
+}
+
+@utility duration-state-change {
+  transition-duration: 80ms;
+}
+
+.material-symbols-outlined {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  line-height: 1 !important;
+  box-sizing: content-box;
+  overflow: hidden;
+  white-space: nowrap;
+  direction: ltr;
+  vertical-align: middle;
+}
+
+/* CRT Phosphor Scanlines & Subtle Glow */
+.crt-scanlines {
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0) 0px,
+    rgba(0, 0, 0, 0) 2px,
+    rgba(0, 12, 0, 0.28) 3px,
+    rgba(0, 12, 0, 0.28) 4px
+  );
+}
+
+.phosphor-glow {
+  text-shadow: 0 0 6px rgba(51, 255, 51, 0.35);
+}
+
+/* Custom scrollbar for DOS terminal */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #020602;
+}
+::-webkit-scrollbar-thumb {
+  background: #005303;
+  border: 1px solid #00A810;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #00A810;
+}
+
+/* Remove number input spinners */
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+input[type="number"] {
+  -moz-appearance: textfield;
+}
