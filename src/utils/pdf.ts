@@ -1,4 +1,4 @@
-import { PDFDocument, PDFName, StandardFonts } from 'pdf-lib';
+import { PDFDocument, PDFName, rgb, StandardFonts } from 'pdf-lib';
 import sheetPdfUrl from '../../assets/Mothership-Character-Sheet-fr.pdf?url';
 import type { CharacterClassId, CharacterData } from '../types/character';
 
@@ -91,8 +91,24 @@ function setTextFieldSafe(
   }
 }
 
+function drawCheckedDot(
+  page: ReturnType<PDFDocument['getPage']>,
+  rect: { x: number; y: number; width: number; height: number },
+): void {
+  const cx = rect.x + rect.width / 2;
+  const cy = rect.y + rect.height / 2;
+  const radius = Math.min(rect.width, rect.height) * 0.45;
+  page.drawCircle({
+    x: cx,
+    y: cy,
+    size: radius,
+    color: rgb(0.08, 0.08, 0.08),
+  });
+}
+
 function setMultiWidgetClassCheckbox(
   form: ReturnType<PDFDocument['getForm']>,
+  page: ReturnType<PDFDocument['getPage']>,
   fieldName: string,
   exportValue: string,
 ): void {
@@ -104,7 +120,11 @@ function setMultiWidgetClassCheckbox(
     checkBox.acroField.dict.set(PDFName.of('V'), targetName);
     for (const widget of checkBox.acroField.getWidgets()) {
       const onValue = widget.getOnValue();
-      widget.setAppearanceState(onValue === targetName ? targetName : offName);
+      const isMatch = onValue === targetName;
+      widget.setAppearanceState(isMatch ? targetName : offName);
+      if (isMatch) {
+        drawCheckedDot(page, widget.getRectangle());
+      }
     }
   } catch {
     // Field not present in template; skip safely
@@ -121,6 +141,7 @@ export async function generateCharacterSheetPdf(
 
   const templateBytes = await response.arrayBuffer();
   const pdfDoc = await PDFDocument.load(templateBytes);
+  const page = pdfDoc.getPage(0);
   const form = pdfDoc.getForm();
   const helvetica = await pdfDoc.embedFont(StandardFonts.Helvetica);
 
@@ -156,7 +177,11 @@ export async function generateCharacterSheetPdf(
     const pdfFieldName = SKILL_ID_TO_PDF_FIELD[skillId];
     if (!pdfFieldName) continue;
     try {
-      form.getCheckBox(pdfFieldName).check();
+      const checkBox = form.getCheckBox(pdfFieldName);
+      checkBox.check();
+      for (const widget of checkBox.acroField.getWidgets()) {
+        drawCheckedDot(page, widget.getRectangle());
+      }
     } catch {
       // Skip if checkbox not found
     }
@@ -175,14 +200,16 @@ export async function generateCharacterSheetPdf(
   // Regenerate text field appearance streams with Helvetica so all French diacritics
   // render reliably across Chrome, Firefox, macOS Preview, and Adobe Reader.
   form.updateFieldAppearances(helvetica);
+  // Remove NeedAppearances so PDF viewers respect our pre-generated appearance streams.
+  form.acroForm.dict.delete(PDFName.of('NeedAppearances'));
 
   // 3, 6, 7. Apply class multi-widget checkboxes after updateFieldAppearances so
   // each class's distinct export value (/0..3) and widget appearance state are preserved.
   if (character.characterClass) {
     const exportValue = CLASS_TO_PDF_EXPORT_VALUE[character.characterClass];
-    setMultiWidgetClassCheckbox(form, 'Class', exportValue);
-    setMultiWidgetClassCheckbox(form, 'Trauma Response', exportValue);
-    setMultiWidgetClassCheckbox(form, 'Class Skills', exportValue);
+    setMultiWidgetClassCheckbox(form, page, 'Class', exportValue);
+    setMultiWidgetClassCheckbox(form, page, 'Trauma Response', exportValue);
+    setMultiWidgetClassCheckbox(form, page, 'Class Skills', exportValue);
   }
 
   return pdfDoc.save();

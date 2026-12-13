@@ -1,6 +1,6 @@
 {
   "name": "mothership-character-builder",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "homepage": "https://platinate.github.io/mothership-builder",
   "type": "module",
   "scripts": {
