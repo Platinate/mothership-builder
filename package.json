@@ -1,6 +1,6 @@
 {
   "name": "mothership-character-builder",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "homepage": "https://platinate.github.io/mothership-builder",
   "type": "module",
   "scripts": {
@@ -9,10 +9,9 @@
     "lint": "oxlint",
     "preview": "vite preview",
     "predeploy": "npm run build",
-    "deploy": "gh-pages -d build"
+    "deploy": "gh-pages -d dist"
   },
   "dependencies": {
-    "gh-pages": "^6.3.0",
     "pdf-lib": "^1.17.1",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"
@@ -27,6 +26,7 @@
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^6.3.0",
     "babel-plugin-react-compiler": "^1.0.0",
+    "gh-pages": "^6.3.0",
     "oxlint": "^1.94.0",
     "tailwindcss": "^4.3.5",
     "typescript": "~7.0.2",
